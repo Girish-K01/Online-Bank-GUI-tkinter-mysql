@@ -2,6 +2,8 @@
 
 A desktop bank simulator with a savings account that earns interest, a credit card and loans. The bank runs on real dates: when you come back after a while, it works out the interest for the time you were away.
 
+![The OBGUI 2 overview: the interest added since the last visit, the savings balance, a chart of savings over time, and all three accounts](docs/screenshots/overview.png)
+
 This repository holds two versions:
 
 | Folder | What it is | Who wrote it |
@@ -26,7 +28,7 @@ This repository holds two versions:
 - **What Claude did:**
   - Read and explained the original, and found its bugs.
   - Wrote all the code in `banksim/`: the banking rules, the interest maths, the database, the interface and the tests.
-  - Wrote this README and [`CLAUDE.md`](CLAUDE.md) (notes for Claude Code), and reorganised the repository.
+  - Wrote this README and [`CLAUDE.md`](CLAUDE.md) (notes for Claude Code), made the screen images, and reorganised the repository.
 - **In git:** every commit from December 2026 ends with a `Co-Authored-By: Claude` line.
 
 ## The original OBGUI
@@ -49,6 +51,17 @@ The original is one Python file of about 1,000 lines. Each screen is its own Tki
 - **Portability:** it ran only on my Windows machine, because the window icon was loaded from a fixed `C:/Users/...` path.
 
 ## OBGUI 2
+
+### Screens
+
+| | |
+| --- | --- |
+| ![Welcome screen, with a drawn credit card](docs/screenshots/home.png) | ![Savings: balance, interest earned so far, deposit and withdraw, and a chart of the balance over time](docs/screenshots/savings.png) |
+| **Welcome:** log in or open an account. | **Savings:** the balance, the interest earned so far, and a chart of the balance over time. |
+| ![Credit card: amount owed, interest-free date, limit used, withdraw and repay](docs/screenshots/card.png) | ![Loan: amount owed, due date, repaid so far, repay, and the register of interest charged each day](docs/screenshots/loan.png) |
+| **Credit card:** what you owe, when interest starts, and how much of the limit is left. | **Loan:** what you owe, the due date, and every interest charge in the register. |
+
+The images show demo data. They were drawn from the running app's layout (each shape, colour and line of text, where Tk placed it), because screen capture wasn't available where they were made.
 
 ### Running it
 
@@ -85,7 +98,7 @@ Interest is worked out when you log in, make a transaction or open a page, for e
 | One customer ID per session | A unique ID for every account | |
 | A new full-screen window for every step, Windows only | One window with a sidebar, on any operating system | Easier to use, and runs anywhere |
 | Banking rules mixed into the screen code | All rules in `bank.py`; the screens only call it | The rules can be tested on their own |
-| No tests | 29 tests: 24 for the banking rules, 5 that click through the screens | Bugs are caught before a user finds them |
+| No tests | 30 tests: 24 for the banking rules, 6 that click through the screens | Bugs are caught before a user finds them |
 
 ### How the code is organised
 
