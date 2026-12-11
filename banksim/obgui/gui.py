@@ -177,7 +177,7 @@ def draw_card(canvas, x, y, holder, last4, expiry, behind, w=340, h=214):
         canvas.create_arc(cx + 62 - rr, cy + 17 - rr, cx + 62 + rr, cy + 17 + rr,
                           start=-50, extent=100, style="arc", outline="white", width=2)  # fmt: skip
     canvas.create_text(x + 24, y + 140, text=f"••••  ••••  ••••  {last4}", anchor="w",
-                       fill="white", font=(MONO, 18, "bold"))  # fmt: skip
+                       fill="white", font=(MONO, 16, "bold"))  # fmt: skip
     canvas.create_text(x + 24, y + 186, text=holder.upper(), anchor="w", fill="white",
                        font=font(13, "bold"))  # fmt: skip
     canvas.create_text(x + w - 24, y + 172, text="VALID THRU", anchor="e", fill="#ddd8ff",
@@ -206,8 +206,14 @@ def canvas_button(canvas, x, y, text, command, fill, fg, hover, tag):
 
 
 def label(parent, text, size=14, weight="normal", fg=INK, wrap=0, **kw):
-    return tk.Label(parent, text=text, font=font(size, weight), fg=fg, bg=parent.cget("bg"),
-                    anchor="w", justify="left", wraplength=wrap, **kw)  # fmt: skip
+    """A line of text. With wrap, lines break at wrap pixels, or sooner if the label is
+    narrower (a narrow window), so text is never cut off at the edge."""
+    w = tk.Label(parent, text=text, font=font(size, weight), fg=fg, bg=parent.cget("bg"),
+                 anchor="w", justify="left", wraplength=wrap, **kw)  # fmt: skip
+    if wrap:
+        inset = 2 * (int(w.cget("bd")) + int(w.cget("highlightthickness")) + int(w.cget("padx")))
+        w.bind("<Configure>", lambda e: w.configure(wraplength=min(wrap, max(1, e.width - inset))))
+    return w
 
 
 def pill(parent, text, fg, bg, outline=None, size=12):
@@ -533,12 +539,13 @@ class BrandArt(tk.Canvas):
         self.create_text(110, 84, text="Online Bank", anchor="w", fill=NAVY_TEXT, font=font(12))
 
         top = max(150, h * 0.2)
-        self.create_text(52, top, text="Banking that\nkeeps time.", anchor="nw", fill="white",
-                         font=font(40, "bold"))  # fmt: skip
-        self.create_text(52, top + 116, anchor="nw", fill=NAVY_TEXT, font=font(15),
-                         text="Savings interest, card bills and loans that move\n"
-                              "with the calendar, even while you're away.")  # fmt: skip
-        cy = top + 196
+        headline = self.create_text(52, top, text="Banking that\nkeeps time.", anchor="nw",
+                                    fill="white", font=font(40, "bold"))  # fmt: skip
+        below = self.bbox(headline)[3] + 14  # stack by measured height: fonts differ by system
+        subtitle = self.create_text(52, below, anchor="nw", fill=NAVY_TEXT, font=font(15),
+                                    text="Savings interest, card bills and loans that move\n"
+                                         "with the calendar, even while you're away.")  # fmt: skip
+        cy = self.bbox(subtitle)[3] + 30
         upper, lower = stop(BRAND_GRADIENT, cy / h), stop(BRAND_GRADIENT, (cy + 214) / h)
         draw_card(self, 52, cy, "Your name", "2026", "12/30", [upper, upper, lower, lower])
         self.create_text(52, h - 36, text="By Girish K", anchor="w", fill=NAVY_TEXT, font=font(12))
@@ -932,7 +939,7 @@ class OverviewPage(Page):
             names = tk.Frame(row, bg=SURFACE)
             names.pack(side="left", fill="x", expand=True)
             label(names, ACCOUNT_NAMES[kind], 14, "bold").pack(fill="x")
-            label(names, status, 12, fg=MUTED).pack(fill="x")
+            label(names, status, 12, fg=MUTED, wrap=400).pack(fill="x")
             clickable(row, lambda p=page: self.app.show(p))
 
         activity = self.card(parent)

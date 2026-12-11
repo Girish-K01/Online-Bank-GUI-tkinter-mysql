@@ -85,6 +85,22 @@ class ScreenTests(unittest.TestCase):
             ]
             self.assertEqual(hidden, [], page.__name__)
 
+    def test_no_text_is_cut_off_at_the_smallest_window(self):
+        self.bank.take_loan(self.uid, 500_000, 1)
+        self.bank.card_withdraw(self.uid, 100_000)
+        self.app.geometry("1080x700")  # the window's minimum size
+        self.addCleanup(self.app.geometry, "1200x780")
+        for page in gui.NAV_PAGES:
+            self.open(page)
+            cut = [
+                w.cget("text")
+                for w in gui.descendants(self.app.screen)
+                if w.winfo_class() == "Label"
+                and w.winfo_ismapped()
+                and w.winfo_reqwidth() > w.winfo_width()
+            ]
+            self.assertEqual(cut, [], page.__name__)
+
     def test_deposit_and_withdraw(self):
         self.open(gui.SavingsPage)
         self.type_amount("500")
