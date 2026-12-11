@@ -7,7 +7,7 @@ import random
 from tkinter import *
 import tkinter.font as font
 import mysql.connector as x
-c=x.connect(host="localhost",user="root",password="g46902105k",database="girish")
+c=x.connect(host="localhost",user="root",password="YOUR_MYSQL_PASSWORD",database="girish")
 k=c.cursor()
 from PIL import ImageTk,Image
 from tkinter import messagebox
@@ -184,7 +184,7 @@ def lgn():
     global tab3
     global yu
     global uy
-    c=x.connect(host="localhost",user="root",password="g46902105k",database="girish")
+    c=x.connect(host="localhost",user="root",password="YOUR_MYSQL_PASSWORD",database="girish")
     k=c.cursor()
     k.execute("select Name,password from customdet;")
     g=k.fetchall()
@@ -253,7 +253,7 @@ def gv():
     global q6
     import mysql.connector as x
     utd=datetime.date.today()
-    c=x.connect(host="localhost",user="root",password="g46902105k",database="girish")
+    c=x.connect(host="localhost",user="root",password="YOUR_MYSQL_PASSWORD",database="girish")
     k=c.cursor()
     k.execute("select Name,password from customdet;")
     v=k.fetchall()
@@ -357,7 +357,7 @@ b2=Button(root,text="CREATE ACCOUNT",command=cret,font=myfont2,bg="cyan2",fg="pu
 import tkinter as tk
 from tkinter import ttk
 import mysql.connector as x
-c=x.connect(host="localhost",user="root",password="g46902105k",database="girish")
+c=x.connect(host="localhost",user="root",password="YOUR_MYSQL_PASSWORD",database="girish")
 k=c.cursor()
 
 def show():
@@ -612,7 +612,7 @@ global tab2
 global tab3
 global dss
 import mysql.connector as x
-c=x.connect(host="localhost",user="root",password="g46902105k",database="girish")
+c=x.connect(host="localhost",user="root",password="YOUR_MYSQL_PASSWORD",database="girish")
 k=c.cursor()
 import datetime
 def ty():
@@ -774,7 +774,7 @@ global te1
 global dss
 import datetime
 import mysql.connector as x
-c=x.connect(host="localhost",user="root",password="g46902105k",database="girish")
+c=x.connect(host="localhost",user="root",password="YOUR_MYSQL_PASSWORD",database="girish")
 k=c.cursor()
 
 def ccb():
@@ -889,7 +889,7 @@ global tab2
 global tab3
 import mysql.connector as x
 global dss
-c=x.connect(host="localhost", user="root", password="g46902105k", database="girish")
+c=x.connect(host="localhost", user="root", password="YOUR_MYSQL_PASSWORD", database="girish")
 k=c.cursor()
 from datetime import date
 global loan_taken
